@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:playlist_app/models/song.dart';
 import 'package:playlist_app/components/song_list.dart';
 import 'package:playlist_app/components/song_form.dart';
+import 'package:playlist_app/components/playlist_summary.dart';
 
 /// Screen that builds a playlist from a form.
 class PlaylistScreen extends StatefulWidget {
@@ -13,6 +14,7 @@ class PlaylistScreen extends StatefulWidget {
 
 class _PlaylistScreenState extends State<PlaylistScreen> {
   final List<Song> _songs = [];
+  bool _onlyFavourites = false;
 
   void _addSong(Song song) {
     setState(() {
@@ -33,6 +35,12 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
     });
   }
 
+  void _toggleFilter() {
+    setState(() {
+      _onlyFavourites = !_onlyFavourites;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,6 +50,11 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
+              PlaylistSummary(
+                count: _songs.length,
+                onlyFavourites: _onlyFavourites,
+                onToggleFilter: () => _toggleFilter(),
+              ),
               SongForm(onAdd: (song) => _addSong(song)),
               SongList(
                 songs: _songs,
