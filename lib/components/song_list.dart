@@ -8,6 +8,7 @@ class SongList extends StatelessWidget {
   final Function(Song) onDelete;
   final Function(Song) onToggleFavorite;
   final String emptyMessage;
+  final Function(Song) onOpen;
 
   const SongList({
     super.key,
@@ -15,6 +16,7 @@ class SongList extends StatelessWidget {
     required this.onDelete,
     required this.onToggleFavorite,
     required this.emptyMessage,
+    required this.onOpen,
   });
 
   @override
@@ -33,6 +35,7 @@ class SongList extends StatelessWidget {
             song: song,
             onDelete: () => onDelete(song),
             onToggleFavorite: () => onToggleFavorite(song),
+            onTap: () => onOpen(song),
           ),
       ],
     );

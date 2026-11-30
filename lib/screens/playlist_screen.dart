@@ -41,6 +41,10 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
     });
   }
 
+  void _openSong(Song song) {
+    Navigator.pushNamed(context, '/song', arguments: song);
+  }
+
   @override
   Widget build(BuildContext context) {
     print('build() PlaylistScreen');
