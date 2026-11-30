@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:playlist_app/screens/greeting_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const GreetingScreen(),
     );
   }
 }
