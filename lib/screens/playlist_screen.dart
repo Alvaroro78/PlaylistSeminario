@@ -83,6 +83,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                 emptyMessage: _onlyFavourites
                     ? 'No tienes favoritas'
                     : 'Todavía no hay canciones',
+                onOpen: (song) => _openSong(song),
               ),
             ],
           ),
