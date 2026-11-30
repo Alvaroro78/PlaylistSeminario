@@ -52,7 +52,11 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
         title: const Text('Mi playlist'),
         actions: [
           IconButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pushNamedAndRemoveUntil(
+              context,
+              '/',
+              (route) => false,
+            ),
             icon: const Icon(Icons.logout),
           ),
         ],

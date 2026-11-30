@@ -20,7 +20,11 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: () => Navigator.pushNamed(context, '/playlist'),
+                onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  '/playlist',
+                  (route) => false,
+                ),
                 child: const Text('Entrar'),
               ),
             ],

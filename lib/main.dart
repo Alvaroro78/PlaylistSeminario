@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:playlist_app/screens/playlist_screen.dart';
-import 'package:playlist_app/screens/playlist_screen.dart';
+import 'package:playlist_app/screens/login_screen.dart';
 
 void main() {
   runApp(const App());
@@ -15,7 +15,7 @@ class App extends StatelessWidget {
     return MaterialApp(
       initialRoute: '/',
       routes: {
-        '/': (context) => const PlaylistScreen(),
+        '/': (context) => const LoginScreen(),
         '/playlist': (context) => const PlaylistScreen(),
       },
     );
