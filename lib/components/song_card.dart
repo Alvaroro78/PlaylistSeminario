@@ -5,8 +5,14 @@ import 'package:playlist_app/models/song.dart';
 class SongCard extends StatelessWidget {
   final Song song;
   final Function() onDelete;
+  final Function() onToggleFavorite;
 
-  const SongCard({super.key, required this.song, required this.onDelete});
+  const SongCard({
+    super.key,
+    required this.song,
+    required this.onDelete,
+    required this.onToggleFavorite,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +61,13 @@ class SongCard extends StatelessWidget {
                   style: const TextStyle(color: Colors.black54),
                 ),
               ],
+            ),
+          ),
+          IconButton(
+            onPressed: () => onToggleFavorite(),
+            icon: Icon(
+              song.isFavorite ? Icons.favorite : Icons.favorite_border,
+              color: Colors.pink,
             ),
           ),
           IconButton(

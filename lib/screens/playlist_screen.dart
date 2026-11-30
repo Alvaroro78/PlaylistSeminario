@@ -26,6 +26,13 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
     });
   }
 
+  void _toggleFavorite(Song song) {
+    setState(() {
+      final index = _songs.indexOf(song);
+      _songs[index] = song.copyWith(isFavorite: !song.isFavorite);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,7 +43,11 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
           child: Column(
             children: [
               SongForm(onAdd: (song) => _addSong(song)),
-              SongList(songs: _songs, onDelete: (song) => _deleteSong(song)),
+              SongList(
+                songs: _songs,
+                onDelete: (song) => _deleteSong(song),
+                onToggleFavorite: (song) => _toggleFavorite(song),
+              ),
             ],
           ),
         ),

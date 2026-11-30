@@ -6,8 +6,14 @@ import 'package:playlist_app/models/song.dart';
 class SongList extends StatelessWidget {
   final List<Song> songs;
   final Function(Song) onDelete;
+  final Function(Song) onToggleFavorite;
 
-  const SongList({super.key, required this.songs, required this.onDelete});
+  const SongList({
+    super.key,
+    required this.songs,
+    required this.onDelete,
+    required this.onToggleFavorite,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +29,11 @@ class SongList extends StatelessWidget {
     return Column(
       children: [
         for (final song in songs)
-          SongCard(song: song, onDelete: () => onDelete(song)),
+          SongCard(
+            song: song,
+            onDelete: () => onDelete(song),
+            onToggleFavorite: () => onToggleFavorite(song),
+          ),
       ],
     );
   }
