@@ -40,6 +40,7 @@ class _SongFormState extends State<SongForm> {
 
   @override
   Widget build(BuildContext context) {
+    print('build() SongForm');
     return Column(
       children: [
         TextField(

@@ -7,23 +7,23 @@ class SongList extends StatelessWidget {
   final List<Song> songs;
   final Function(Song) onDelete;
   final Function(Song) onToggleFavorite;
+  final String emptyMessage;
 
   const SongList({
     super.key,
     required this.songs,
     required this.onDelete,
     required this.onToggleFavorite,
+    required this.emptyMessage,
   });
 
   @override
   Widget build(BuildContext context) {
+    print('build() SongList');
     if (songs.isEmpty) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.all(24),
-        child: Text(
-          'Todavía no hay canciones',
-          style: TextStyle(color: Colors.grey),
-        ),
+        child: Text(emptyMessage, style: TextStyle(color: Colors.grey)),
       );
     }
     return Column(

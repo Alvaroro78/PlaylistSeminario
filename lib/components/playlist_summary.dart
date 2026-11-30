@@ -15,6 +15,7 @@ class PlaylistSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('build() PlaylistSummary');
     return Row(
       children: [
         Expanded(

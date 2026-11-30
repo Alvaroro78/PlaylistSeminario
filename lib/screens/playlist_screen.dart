@@ -43,6 +43,10 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print('build() PlaylistScreen');
+    final visibleSongs = _onlyFavourites
+        ? _songs.where((song) => song.isFavorite).toList()
+        : _songs;
     return Scaffold(
       appBar: AppBar(title: const Text('Mi playlist')),
       body: SafeArea(
@@ -57,9 +61,12 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
               ),
               SongForm(onAdd: (song) => _addSong(song)),
               SongList(
-                songs: _songs,
+                songs: visibleSongs,
                 onDelete: (song) => _deleteSong(song),
                 onToggleFavorite: (song) => _toggleFavorite(song),
+                emptyMessage: _onlyFavourites
+                    ? 'No tienes favoritas'
+                    : 'Todavía no hay canciones',
               ),
             ],
           ),
