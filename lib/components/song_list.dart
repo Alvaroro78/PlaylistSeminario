@@ -5,8 +5,9 @@ import 'package:playlist_app/models/song.dart';
 /// List of songs, or a message when there are none.
 class SongList extends StatelessWidget {
   final List<Song> songs;
+  final Function(Song) onDelete;
 
-  const SongList({super.key, required this.songs});
+  const SongList({super.key, required this.songs, required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +20,11 @@ class SongList extends StatelessWidget {
         ),
       );
     }
-    return Column(children: [for (final song in songs) SongCard(song: song)]);
+    return Column(
+      children: [
+        for (final song in songs)
+          SongCard(song: song, onDelete: () => onDelete(song)),
+      ],
+    );
   }
 }

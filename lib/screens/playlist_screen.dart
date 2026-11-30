@@ -28,6 +28,12 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
     });
   }
 
+  void _deleteSong(Song song) {
+    setState(() {
+      _songs.remove(song);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,7 +61,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                 onPressed: () => _addSong(),
                 child: const Text('Agregar'),
               ),
-              SongList(songs: _songs),
+              SongList(songs: _songs, onDelete: (song) => _deleteSong(song)),
             ],
           ),
         ),

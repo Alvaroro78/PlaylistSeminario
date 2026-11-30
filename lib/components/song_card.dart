@@ -4,8 +4,9 @@ import 'package:playlist_app/models/song.dart';
 /// Card for a song: cover, title and artist.
 class SongCard extends StatelessWidget {
   final Song song;
+  final Function() onDelete;
 
-  const SongCard({super.key, required this.song});
+  const SongCard({super.key, required this.song, required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +57,10 @@ class SongCard extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(Icons.music_note, color: Colors.deepPurple),
+          IconButton(
+            onPressed: () => onDelete(),
+            icon: const Icon(Icons.delete_outline),
+          ),
         ],
       ),
     );
