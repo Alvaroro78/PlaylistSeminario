@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:playlist_app/models/song.dart';
-import 'package:playlist_app/components/song_card.dart';
+import 'package:playlist_app/components/song_list.dart';
 
 /// Screen that builds a playlist from a form.
 class PlaylistScreen extends StatefulWidget {
@@ -55,7 +55,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                 onPressed: () => _addSong(),
                 child: const Text('Agregar'),
               ),
-              for (final song in _songs) SongCard(song: song),
+              SongList(songs: _songs),
             ],
           ),
         ),
