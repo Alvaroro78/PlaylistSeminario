@@ -48,7 +48,15 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
         ? _songs.where((song) => song.isFavorite).toList()
         : _songs;
     return Scaffold(
-      appBar: AppBar(title: const Text('Mi playlist')),
+      appBar: AppBar(
+        title: const Text('Mi playlist'),
+        actions: [
+          IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
